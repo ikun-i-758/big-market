@@ -7,7 +7,7 @@ dataSources:
   ds_0:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
     driverClassName: com.mysql.cj.jdbc.Driver
-    jdbcUrl: jdbc:mysql://36.151.150.3:13306/xfg_dev_tech_db_00?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=UTC&useSSL=true
+    jdbcUrl: jdbc:mysql://36.151.150.3:13306/big-market?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=UTC&useSSL=true
     username: root
     password: 123456
     connectionTimeoutMilliseconds: 30000
@@ -19,7 +19,7 @@ dataSources:
   ds_1:
     dataSourceClassName: com.zaxxer.hikari.HikariDataSource
     driverClassName: com.mysql.cj.jdbc.Driver
-    jdbcUrl: jdbc:mysql://36.151.150.3:13306/xfg_dev_tech_db_01?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=UTC&useSSL=true
+    jdbcUrl: jdbc:mysql://36.151.150.3:13306/big-market?useUnicode=true&characterEncoding=utf8&autoReconnect=true&zeroDateTimeBehavior=convertToNull&serverTimezone=UTC&useSSL=true
     username: root
     password: 123456
     connectionTimeoutMilliseconds: 30000
@@ -43,6 +43,16 @@ rules:
           standard:
             shardingColumn: user_id
             shardingAlgorithmName: user_order_inline
+      award:
+        actualDataNodes: ds_0.award
+      strategy:
+        actualDataNodes: ds_0.strategy
+
+      strategy_award:
+        actualDataNodes: ds_0.strategy_award
+
+      strategy_rule:
+        actualDataNodes: ds_0.strategy_rule
     # 路由算法
     shardingAlgorithms:
       # 库-路由算法 2是两个库，库的数量。库的数量用哈希模2来计算。

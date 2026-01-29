@@ -149,6 +149,14 @@ public interface IRedisService {
      * @param field 字段
      * @param value 值
      */
+    /**
+     * 获取Map
+     *
+     * @param key 键
+     * @return 值
+     */
+    <K, V> RMap<K, V> getMap(String key);
+
     void addToMap(String key, String field, String value);
 
     /**
@@ -158,7 +166,7 @@ public interface IRedisService {
      * @param field 字段
      * @return 值
      */
-    String getFromMap(String key, String field);
+    Integer getFromMap(String key, Integer field);
 
     /**
      * 将指定的值添加到有序集合中

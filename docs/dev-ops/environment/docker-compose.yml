@@ -83,7 +83,7 @@ services:
       - "13306:3306"
     volumes:
       - mysql-data:/var/lib/mysql          # 👈 关键：持久化 MySQL 数据
-      - ./sql:/docker-entrypoint-initdb.d # 初始化 SQL 脚本
+      - ./mysql/sql:/docker-entrypoint-initdb.d # 初始化 SQL 脚本
     healthcheck:
       test: [ "CMD", "mysqladmin" ,"ping", "-h", "localhost" ]
       interval: 5s

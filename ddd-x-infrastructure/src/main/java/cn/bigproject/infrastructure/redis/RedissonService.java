@@ -95,13 +95,18 @@ public class RedissonService implements IRedisService {
         return list.get(index);
     }
 
+    @Override
+    public <K, V> RMap<K, V> getMap(String key) {
+        return redissonClient.getMap(key);
+    }
+
     public void addToMap(String key, String field, String value) {
         RMap<String, String> map = redissonClient.getMap(key);
         map.put(field, value);
     }
 
-    public String getFromMap(String key, String field) {
-        RMap<String, String> map = redissonClient.getMap(key);
+    public Integer getFromMap(String key, Integer field) {
+        RMap<String, Integer> map = redissonClient.getMap(key);
         return map.get(field);
     }
 

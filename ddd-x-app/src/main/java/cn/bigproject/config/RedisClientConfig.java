@@ -21,7 +21,7 @@ import java.io.IOException;
 
 /**
  * Redis 客户端，使用 Redisson <a href="https://github.com/redisson/redisson">Redisson</a>
- *
+ *创建并配置一个 Redisson 客户端（RedissonClient）Bean，用于在 Spring 应用中操作 Redis，并自定义了基于 Fastjson 的序列化/反序列化编解码器（Codec）
  * @author Fuzhengwei bugstack.cn @小傅哥
  */
 @Configuration
